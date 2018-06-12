@@ -15,11 +15,11 @@ MP4 中最基本的单元就是Box，它内部是通过一个一个独立的Box�
 
 <img src="pic/box_structure.png" width = "100%" height = "100%" alt="box整体结构" />
 
-### File Type Box (ftyp)
+### 3.1 File Type Box (ftyp)
 
 通常放在MP4文件的开头，告诉解码器基本的解码版本和兼容格式。
 
-- 基本格式如下：
+- 基本格式如下:
 
 ```
 aligned(8) class FileTypeBox
@@ -66,8 +66,66 @@ ngx_rtmp_mp4_write_ftyp(ngx_buf_t *b)
 
 ```
 
+### 3.2 Movie Box (moov)
 
-### Movie Box (moov)
+作为容器盒子，存放相关的trak及meta信息.
+
+- 基本格式如下:
+
+```
+aligned(8) class MovieExtendsBox extends Box(‘mvex’){ }
+
+```
+
+#### 3.2.1 Movie Header Box (mvhd)
+
+mvhd 是 moov 下的第一个 box，用来描述 media 的相关信息:
+
+- 基本格式如下:
+
+```
+aligned(8) class MovieHeaderBox extends FullBox(‘mvhd’, version, 0) { 
+	 if (version==1) {
+	   unsigned int(64)  creation_time;
+	   unsigned int(64)  modification_time;
+	   unsigned int(32)  timescale;
+	   unsigned int(64)  duration;
+	} else { // version==0
+	   unsigned int(32)  creation_time;
+	   unsigned int(32)  modification_time;
+	   unsigned int(32)  timescale;
+	   unsigned int(32)  duration;
+	}
+	
+	template int(32)  rate = 0x00010000; // typically 1.0
+	template int(16)  volume = 0x0100;   // typically, full volume
+	const bit(16)  reserved = 0;
+	const unsigned int(32)[2]  reserved = 0;
+	template int(32)[9]  matrix =
+	{ 0x00010000,0,0,0,0x00010000,0,0,0,0x40000000 };
+	      // Unity matrix
+	   bit(32)[6]  pre_defined = 0;
+	   unsigned int(32)  next_track_ID;
+	}
+```
+
+- 字段说明:
+
+| 字段 |   长度     |     说明  | 默认值 | 
+| :--: | :-------: | :-----------: |:-----------: |
+| version | 4 |    版本    | 0 or 1s |
+| creation_time | 4 |    创建的UTC时间。从1904年开始算起,用秒来表示  | 无 |
+| modification_time | 4 |    最后一次修改时间    | 无 |
+| timescale | 4 |    文件媒体在1秒时间内的刻度值，可以理解为1秒长度的时间单元数    | 无 |
+| duration | 4 |     该track的时间长度，用duration和time scale值可以计算track时长s   | 实际时间为：duration/timescale = xx 秒|
+| rate | 4 |     推荐播放速率    |    |
+| volumes | 4 |      音量大小   | 0x0100 为最大值 |
+| matrixs | 4 |       视频变换矩阵   |  |
+| next\_track\_ID | 4 | 下一个track使用的id号  ||
+
+#### 3.2.1 trak Box
+
+##### 3.2.1.1 tkhd Box
 
 ### Moof Box
 
