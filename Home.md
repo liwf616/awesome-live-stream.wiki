@@ -121,7 +121,7 @@ aligned(8) class MovieHeaderBox extends FullBox(‘mvhd’, version, 0) {
 | rate | 4 |     推荐播放速率    |  0x00010000   |
 | volume | 2 |      音量大小   | 0x0100 为最大值 |
 | reserved | 10 |      保留字段  | 0 |
-| matrixs | 4 * 9 |       视频变换矩阵   |  { 0x00010000,0,0,0,0x00010000,0,0,0,0x40000000 } |
+| matrixs | 4 * 9 |       视频变换矩阵   |  {0x00010000,0,0,0,0x0001s0000,0,0,0,0x40000000}|
 | next\_track\_ID | 4 | 下一个track使用的id号  ||
 
 - Nginx模块实现
