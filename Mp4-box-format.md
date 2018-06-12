@@ -18,7 +18,8 @@ MP4 中最基本的单元就是Box，它内部是通过一个一个独立的Box�
 ### File Type Box (ftyp)
 
 通常放在MP4文件的开头，告诉解码器基本的解码版本和兼容格式。
-基本格式如下：
+
+- 基本格式如下：
 
 ```
 aligned(8) class FileTypeBox
@@ -29,7 +30,7 @@ aligned(8) class FileTypeBox
 }
 ```
 
-字段说明:
+- 字段说明:
 
 | 字段 |   长度     |     说明  | 默认值 | 
 | :--: | :-------: | :-----------: |:-----------: |
@@ -37,6 +38,33 @@ aligned(8) class FileTypeBox
 | minor_version | 4 |    最低兼容性的版本    | 1 | 
 | compatible_brands | 列表值 |    所有的兼容性的版本    | 'iso6' 'isom' 'dash'|  
 
+- Nginx模块实现
+
+```
+ngx_int_t
+ngx_rtmp_mp4_write_ftyp(ngx_buf_t *b)
+{
+    u_char  *pos;
+
+    pos = ngx_rtmp_mp4_start_box(b, "ftyp");
+
+    /* major brand */
+    ngx_rtmp_mp4_box(b, "iso6");
+
+    /* minor version */
+    ngx_rtmp_mp4_field_32(b, 1);
+
+    /* compatible brands */
+    ngx_rtmp_mp4_box(b, "isom");
+    ngx_rtmp_mp4_box(b, "iso6");
+    ngx_rtmp_mp4_box(b, "dash");
+
+    ngx_rtmp_mp4_update_box_size(b, pos);
+
+    return NGX_OK;
+}
+
+```
 
 
 ### Movie Box (moov)
