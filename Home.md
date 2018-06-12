@@ -106,7 +106,7 @@ aligned(8) class MovieHeaderBox extends FullBox(‘mvhd’, version, 0) {
 	      // Unity matrix
 	   bit(32)[6]  pre_defined = 0;
 	   unsigned int(32)  next_track_ID;
-	}
+}
 ```
 
 - 字段说明:
@@ -114,14 +114,67 @@ aligned(8) class MovieHeaderBox extends FullBox(‘mvhd’, version, 0) {
 | 字段 |   长度     |     说明  | 默认值 | 
 | :--: | :-------: | :-----------: |:-----------: |
 | version | 4 |    版本    | 0 or 1s |
-| creation_time | 4 |    创建的UTC时间。从1904年开始算起,用秒来表示  | 无 |
+| creation_time | 4 |    创建的UTC时间。从1904年开始算起, 用秒来表示  | 无 |
 | modification_time | 4 |    最后一次修改时间    | 无 |
 | timescale | 4 |    文件媒体在1秒时间内的刻度值，可以理解为1秒长度的时间单元数    | 无 |
 | duration | 4 |     该track的时间长度，用duration和time scale值可以计算track时长s   | 实际时间为：duration/timescale = xx 秒|
-| rate | 4 |     推荐播放速率    |    |
-| volumes | 4 |      音量大小   | 0x0100 为最大值 |
-| matrixs | 4 |       视频变换矩阵   |  |
+| rate | 4 |     推荐播放速率    |  0x00010000   |
+| volume | 2 |      音量大小   | 0x0100 为最大值 |
+| reserved | 10 |      保留字段  | 0 |
+| matrixs | 4 * 9 |       视频变换矩阵   |  { 0x00010000,0,0,0,0x00010000,0,0,0,0x40000000 } |
 | next\_track\_ID | 4 | 下一个track使用的id号  ||
+
+- Nginx模块实现
+
+```
+static ngx_int_t
+ngx_rtmp_mp4_write_mvhd(ngx_buf_t *b)
+{
+    u_char  *pos;
+
+    pos = ngx_rtmp_mp4_start_box(b, "mvhd");
+
+    /* version */
+    ngx_rtmp_mp4_field_32(b, 0);
+
+    /* creation time */
+    ngx_rtmp_mp4_field_32(b, 0);
+
+    /* modification time */
+    ngx_rtmp_mp4_field_32(b, 0);
+
+    /* timescale */
+    ngx_rtmp_mp4_field_32(b, 1000);
+
+    /* duration */
+    ngx_rtmp_mp4_field_32(b, 0);
+
+    /* reserved */
+    ngx_rtmp_mp4_field_32(b, 0x00010000);
+    ngx_rtmp_mp4_field_16(b, 0x0100);
+    ngx_rtmp_mp4_field_16(b, 0);
+    ngx_rtmp_mp4_field_32(b, 0);
+    ngx_rtmp_mp4_field_32(b, 0);
+
+    ngx_rtmp_mp4_write_matrix(b, 1, 0, 0, 1, 0, 0);
+
+    /* reserved */
+    ngx_rtmp_mp4_field_32(b, 0);
+    ngx_rtmp_mp4_field_32(b, 0);
+    ngx_rtmp_mp4_field_32(b, 0);
+    ngx_rtmp_mp4_field_32(b, 0);
+    ngx_rtmp_mp4_field_32(b, 0);
+    ngx_rtmp_mp4_field_32(b, 0);
+
+    /* next track id */
+    ngx_rtmp_mp4_field_32(b, 1);
+
+    ngx_rtmp_mp4_update_box_size(b, pos);
+
+    return NGX_OK;
+}
+
+```
 
 #### 3.2.1 trak Box
 
