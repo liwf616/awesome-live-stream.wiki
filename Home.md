@@ -176,10 +176,100 @@ ngx_rtmp_mp4_write_mvhd(ngx_buf_t *b)
 
 ```
 
-#### 3.2.1 trak Box
+#### 3.2.2 Movie Extends Box (mvex)
 
-##### 3.2.1.1 tkhd Box
+mvex 是 fMP4 的标准盒子。它的作用是告诉解码器这是一个 fMP4 的文件，具体的 samples 信息内容不再放到 trak 里面，而是在每一个 moof 中。基本格式为：
 
-### Moof Box
+```
 
-### Sidxs Box
+aligned(8) class MovieExtendsHeaderBox extends FullBox(‘mehd’, version, 0) { if (version==1) {
+      unsigned int(64)  fragment_duration;
+   } else { // version==0
+      unsigned int(32)  fragment_duration;
+   }
+}
+
+```
+
+##### 3.2.2.1 Track Extends Box (trex)
+
+trex 是 mvex 的子一级 box 用来给 fMP4 的 sample 设置默认值。基本内容为
+
+```
+aligned(8) class TrackExtendsBox extends FullBox(‘trex’, 0, 0){ 
+    unsigned int(32) track_ID;
+    unsigned int(32) default_sample_description_index;
+    unsigned int(32) default_sample_duration;
+    unsigned int(32) default_sample_size;
+    unsigned int(32) default_sample_flags 
+}
+```
+
+
+#### 3.2.3 Track Box (trak)
+
+trak box 就是主要存放相关 media stream 的内容。
+
+##### 3.2.3.1 Track Header Box (tkhd)
+
+tkhd 是 trak box 的子一级 box 的内容。主要是用来描述该特定 trak 的相关内容信息。其主要内容为：
+
+
+- 基本格式如下:
+
+```
+
+aligned(8) class TrackHeaderBox
+   extends FullBox(‘tkhd’, version, flags){
+   if (version==1) {
+      unsigned int(64)  creation_time;
+      unsigned int(64)  modification_time;
+      unsigned int(32)  track_ID;
+      const unsigned int(32)  reserved = 0;
+      unsigned int(64)  duration;
+   } else { // version==0
+      unsigned int(32)  creation_time;
+      unsigned int(32)  modification_time;
+      unsigned int(32)  track_ID;
+      const unsigned int(32)  reserved = 0;
+      unsigned int(32)  duration;
+}
+
+
+const unsigned int(32)[2] reserved = 0;
+template int(16) layer = 0;
+template int(16) alternate_group = 0;
+template int(16) volume = {if track_is_audio 0x0100 else 0}; const unsigned int(16) reserved = 0;
+template int(32)[9] matrix=
+{ 0x00010000,0,0,0,0x00010000,0,0,0,0x40000000 };
+   // unity matrix
+   unsigned int(32) width;
+   unsigned int(32) height;
+}
+
+```
+
+- 字段说明:
+
+| 字段 |   长度     |     说明  | 默认值 | 
+| :--: | :-------: | :-----------: |:-----------: |
+| version | 4 |    版本    |  |
+| creation_time | 4 |    创建时间，非必须  | 0 |
+| modification_time | 4 |    修改时间，非必须    | 0 |
+| track_ID | 4 |    指明当前描述的 track ID    | 1 |
+| reserved | 4 |    保留    | 0 |
+| duration | 4 |     当前 track 内容持续的时间。通常结合 timescale 进行相关计算    | 0 |
+| reserved | 12 |    保留字段    | 0 |
+| reserved | 2 |     保留字段    | 0 |
+| alternate_group | 2 |     保留字段    | 0 |
+| volume | 2 |     保留字段    | if track\_is_audio 0x0100 else 0 |
+| reserved | 2 |     保留字段    | 0 |
+| matrix |  9 * 4 |    matrix    | b, 1, 0, 0, 1, 0, 0 , width , height|
+
+
+
+##### 3.2.3.2 Media Box (media)
+
+### 3.3 Moof Box
+
+### 3.4 Sidxs Box
