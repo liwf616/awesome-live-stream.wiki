@@ -270,6 +270,80 @@ template int(32)[9] matrix=
 
 ##### 3.2.3.2 Media Box (media)
 
+mdia 主要用来包裹相关的 media 信息。
+
+##### (1) **Media Header Box (mdhd)**
+
+- 基本格式如下:
+
+```
+aligned(8) class MediaHeaderBox extends FullBox(‘mdhd’, version, 0) { if (version==1) {
+      unsigned int(64)  creation_time;
+      unsigned int(64)  modification_time;
+      unsigned int(32)  timescale;
+      unsigned int(64)  duration;
+   } else { // version==0
+      unsigned int(32)  creation_time;
+      unsigned int(32)  modification_time;
+      unsigned int(32)  timescale;
+      unsigned int(32)  duration;
+}
+
+bit(1) pad = 0;
+unsigned int(5)[3] language; // ISO-639-2/T language code unsigned int(16) pre_defined = 0;
+}
+
+```
+
+- 字段说明:
+
+| 字段 |   长度     |     说明  | 默认值 | 
+| :--: | :-------: | :-----------: |:-----------: |
+| version | 4 |    版本    |  |
+| creation_time | 4 |    创建时间，非必须  | 0 |
+| modification_time | 4 |    修改时间，非必须    | 0 |
+| timescale | 4 |    文件媒体在1秒时间内的刻度值，可以理解为1秒长度的时间单元数    | 无 |
+| duration | 4 |     当前 track 内容持续的时间。通常结合 timescale 进行相关计算    | 0 |
+| lanuage | 4s |     表明当前 trak 的语言。因为该字段总长为 15bit，通常是和 pad 组合成为 2B 的长度。    | - |
+
+##### (2) Handler Reference Box(hdlr)
+
+- 基本格式如下:
+
+```
+
+aligned(8) class HandlerBox extends FullBox(‘hdlr’, version = 0, 0) { 
+unsigned int(32) pre_defined = 0;
+unsigned int(32) handler_type;
+const unsigned int(32)[3] reserved = 0;
+string   name;
+}
+
+```
+
+- 字段说明:
+
+| 字段 |   长度     |     说明  | 默认值 | 
+| :--: | :-------: | :-----------: |:-----------: |
+| version | 4 |    版本    |  |
+| pre_defined | 4 |    版本    | 0  |
+| handler_type | 4 |    是代指具体 trak 的处理类型  | 0 |
+| reserved | 4  * 3|    reserved    | 0  |
+| data |  string |    reserved    |  "VideoHandler" or "SoundHandler" |
+
+
+- handler_type 类型如下：
+
+```
+	vide : Video track
+	soun : Audio track
+	hint : Hint track
+	meta : Timed Metadata track
+	auxv : Auxiliary Video track
+
+```
+
+
 ### 3.3 Moof Box
 
 ### 3.4 Sidxs Box
