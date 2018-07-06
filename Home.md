@@ -343,6 +343,44 @@ string   name;
 
 ```
 
+##### 3.2.3.3 Media Information Box (minf)
+
+minf 是子属内容中，重要的容器 box，用来存放当前 track 的基本描述信息。
+
+######（1） Video Media Header Box（vmhd）
+
+```
+aligned(8) class VideoMediaHeaderBox
+extends FullBox(‘vmhd’, version = 0, 1) {
+template unsigned int(16) graphicsmode = 0; // copy, see below 
+template unsigned int(16)[3] opcolor = {0, 0, 0};
+}
+```
+
+######（2） Sound Media Header Box（smhd）
+
+```
+aligned(8) class SoundMediaHeaderBox
+   extends FullBox(‘smhd’, version = 0, 0) {
+   template int(16) balance = 0;
+   const unsigned int(16)  reserved = 0;
+}
+
+```
+
+######（3） Data Information Box（dinf）
+
+dinf 是用来说明在 trak 中，media 描述信息的位置。其实本身就是一个容器，没啥内容：
+
+```
+aligned(8) class SoundMediaHeaderBox
+   extends FullBox(‘smhd’, version = 0, 0) {
+   template int(16) balance = 0;
+   const unsigned int(16)  reserved = 0;
+}
+
+```
+
 
 ### 3.3 Moof Box
 
