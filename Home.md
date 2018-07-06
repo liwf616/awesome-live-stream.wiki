@@ -349,6 +349,8 @@ minf 是子属内容中，重要的容器 box，用来存放当前 track 的基�
 
 ######（1） Video Media Header Box（vmhd）
 
+- 基本格式如下:
+
 ```
 aligned(8) class VideoMediaHeaderBox
 extends FullBox(‘vmhd’, version = 0, 1) {
@@ -358,6 +360,8 @@ template unsigned int(16)[3] opcolor = {0, 0, 0};
 ```
 
 ######（2） Sound Media Header Box（smhd）
+
+- 基本格式如下:
 
 ```
 aligned(8) class SoundMediaHeaderBox
@@ -372,12 +376,31 @@ aligned(8) class SoundMediaHeaderBox
 
 dinf 是用来说明在 trak 中，media 描述信息的位置。其实本身就是一个容器，没啥内容：
 
+- 基本格式如下:
+
 ```
 aligned(8) class SoundMediaHeaderBox
    extends FullBox(‘smhd’, version = 0, 0) {
    template int(16) balance = 0;
    const unsigned int(16)  reserved = 0;
 }
+
+```
+
+######（4） Data Reference Box（dref）
+
+dref 是用来设置当前Box描述信息的 data_entry。
+
+- 基本格式如下:
+
+```
+aligned(8) class DataReferenceBox
+   extends FullBox(‘dref’, version = 0, 0) {
+   unsigned int(32)  entry_count;
+   
+   for (i=1; i <= entry_count; i++) {
+    	DataEntryBox(entry_version, entry_flags) data_entry; }
+ 	}
 
 ```
 
