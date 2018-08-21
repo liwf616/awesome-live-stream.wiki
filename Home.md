@@ -404,6 +404,15 @@ aligned(8) class DataReferenceBox
 
 ```
 
+- 字段说明:
+
+| 字段 |   长度     |     说明  | 默认值 | 
+| :--: | :-------: | :-----------: |:-----------: |
+| version | 4 |    版本    | 0 |
+| entry_count | 4 |    入口数    | 1  |
+| entry_version | 4 |    入口数    | 0  |
+| entry_flags | 3 |    入口数    | 0  |
+
 
 ### 3.3 Moof Box
 
