@@ -8,12 +8,19 @@ MP4 中最基本的单元就是Box，它内部是通过一个一个独立的Box�
 
 ## 2. 最小单元Box
 
+### 2.1 常见的mp4文件结构（简化版）
+
+<img src="pic/normal_box_file.jpg" width = "100%" height = "100%" alt="常见的mp4文件结构" />
 
 ## 3. Mp4文件整体结构
 
 这里，我们按照 MP4 box 的划分来进行相关的阐述。先看一张 MP4 给出的结构图:
 
 <img src="pic/box_structure.png" width = "100%" height = "100%" alt="box整体结构" />
+
+一般来说，解析媒体文件，最关心的部分是视频文件的宽高、时长、码率、编码格式、帧列表、关键帧列表，以及所对应的时戳和在文件中的位置，这些信息，在mp4中，是以特定的算法分开存放在stbl box下属的几个box中的，需要解析stbl下面所有的box，来还原媒体信息。下表是对于以上几个重要的box存放信息的说明
+
+<img src="pic/majorbox.jpg" width = "100%" height = "100%" alt="重要box存放信息的说明" />
 
 ### 3.1 File Type Box (ftyp)
 
@@ -176,9 +183,9 @@ ngx_rtmp_mp4_write_mvhd(ngx_buf_t *b)
 
 ```
 
-#### 3.2.2 Movie Extends Box (mvex)
+####3.2.2 Movie Extends Box (mvex)(fMP4专有)
 
-mvex 是 fMP4 的标准盒子。它的作用是告诉解码器这是一个 fMP4 的文件，具体的 samples 信息内容不再放到 trak 里面，而是在每一个 moof 中。基本格式为：
+**mvex 是 fMP4 的标准盒子。它的作用是告诉解码器这是一个fMP4的文件，具体的 samples 信息内容不再放到 trak 里面，而是在每一个 moof 中**。基本格式为：
 
 ```
 
@@ -191,9 +198,9 @@ aligned(8) class MovieExtendsHeaderBox extends FullBox(‘mehd’, version, 0) {
 
 ```
 
-##### 3.2.2.1 Track Extends Box (trex)
+#####3.2.2.1 Track Extends Box (trex)(fMP4专有)
 
-trex 是 mvex 的子一级 box 用来给 fMP4 的 sample 设置默认值。基本内容为
+**trex 是 mvex 的子一级 box 用来给 fMP4 的 sample 设置默认值**。基本内容为
 
 ```
 aligned(8) class TrackExtendsBox extends FullBox(‘trex’, 0, 0){ 
@@ -204,7 +211,6 @@ aligned(8) class TrackExtendsBox extends FullBox(‘trex’, 0, 0){
     unsigned int(32) default_sample_flags 
 }
 ```
-
 
 #### 3.2.3 Track Box (trak)
 
