@@ -106,7 +106,7 @@
 
 ### 1.7 头条
 
-- webrtc的解决方案（licode 开源框架）
+- webrtc的解决方案
 
 ### 1.8 快手(KTP/QUIC)
 
