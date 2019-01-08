@@ -13,7 +13,7 @@ v8.10.0
 
 ```
 
-## 3.安装
+## 2.安装
 
 ```
 git clone https://github.com/medooze/media-server-demo-node.git
@@ -24,14 +24,14 @@ npm install
 
 ```
 
-## 4. 运行
+## 3. 运行
 
 ```
 node index.js <ip>
 
 ```
 
-## 5. Demo
+## 4. Demo
 
 ---
 
