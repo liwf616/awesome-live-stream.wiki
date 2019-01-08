@@ -132,19 +132,31 @@
 
 ## 2. 开源项目
 
-<img src="rtc/opensource_all.png" width = "80%" height = "100%" alt="开源项目汇总" />
+<img src="rtc/opensource_all.jpg" width = "80%" height = "100%" alt="开源项目汇总" />
 
-- 首先介绍的开源系统是Kurento，这个开源系统是在表格所列出中最全能的一个开源系统。这个开源系统支持转码，同时还有滤镜的附加功能。但是在测试过程中，这个开源系统的稳定性不是很好。这个开源系统同时提供了一个云服务方案，主要是开发商为了推广云服务而开源的系统，所以性能的稳定性还有待提高。
+[Kurento](http://www.kurento.org/)
 
-- Janus的出发点是网关，它的开发商是Meetecho公司，Slack推出的视频通话方案就是基于这个开源系统的。Janus是由Meetecho开发的一个开源WebRTC媒体网关。不论是做流媒体、视频会议、录制、网关，都可以基于Janus来实现。
+有JS / Node /和Java的SDK。 开发人员可以使用SDK操作Kurento。有使用Node.js（Kurento + WebRTC + Node.js）管理Kurento媒体服务器非常详细的文档和代码。 目前，它也可以作为SFU模式。
 
-- Jitsi只是实现了SFU模型，不包含MCU，由于功能单一，只是一个转化路由，所以这个系统是列表中是较为稳定的一个开源系统。如果只是需要实现简单的转发功能，这个开源系统是不错的选择。
+[Janus](https://janus.conf.meetecho.com/docs/janus__videoroom_8c.html)
 
-- Licode具有SFU和MCU功能，它的架构是插件式的，也就是说，如果你想在自己的源代码上附加某些功能，可以直接使用Licode对自己的系统进行补充，既能保留原有系统的特性，又能达到完善功能的目的。
+Janus出发点是网关，它的开发商是Meetecho公司，Slack推出的视频通话方案就是基于这个开源系统的。Janus是由Meetecho开发的一个开源WebRTC媒体网关。不论是做流媒体、视频会议、录制、网关，都可以基于Janus来实现。
+	
+Janus核心是WebRTC的“gateway”，它是用C语言实现并且是在libsrtp和libnice之上开发的（实现SRTP和ICE协议也被Google和mozilla使用）。 通过添加各种插件，可以实现不同的功能或用例，例如SFU。 正如我在前一篇文章中所写的，它已经在Slack中使用了。 许可证最初是AGPL，但是在Alex和Oleg（CoTurn的创建者）讨论后，更改为GPLv3。
 
-- Intel使用Licode实现了一个Intel CS for WebRTC的套件，它是免费的，有提供Client端和Server端的SDK，但是这个系统不开源。我们在一些沙龙活动中会经常看到有关这个系统的介绍，基于这个系统配合使用Intel方案也是不错的选择。这个系统也是列表中唯一支持RTMP转协议的系统。
+[Jitsi VideoBridge](https://jitsi.org/jitsi-videobridge/)只是实现了SFU模型，不包含MCU，由于功能单一，只是一个转化路由，所以这个系统是列表中是较为稳定的一个开源系统。如果只是需要实现简单的转发功能，这个开源系统是不错的选择。
 
-- 最后一个开源系统是MediaSoup，这个系统只支持SFU，底层的开发语言是Node.js。对于熟悉Node.js语言的开发人员来说，这个开源系统比较容易学习。但是由于这个开源系统出现的时间不长，系统稳定性还有待提高。
+[Licode](http://lynckia.com/licode/index.html)
+
+具有SFU和MCU功能，它的架构是插件式的，也就是说，如果你想在自己的源代码上附加某些功能，可以直接使用Licode对自己的系统进行补充，既能保留原有系统的特性，又能达到完善功能的目的。
+
+[Intel Collaboration Suite for WebRTC](https://software.intel.com/en-us/webrtc-sdk)
+
+Intel使用Licode实现了一个Intel CS for WebRTC的套件，它是免费的，有提供Client端和Server端的SDK，但是这个系统不开源。我们在一些沙龙活动中会经常看到有关这个系统的介绍，基于这个系统配合使用Intel方案也是不错的选择。这个系统也是列表中唯一支持RTMP转协议的系统。
+
+[MediaSoup](http://link.zhihu.com/?target=http%3A//mediasoup.org/)
+
+这个系统只支持SFU，核心是用C语言（使用例如libuv）实现的, 其余的开发语言是Node.js。对于熟悉Node.js语言的开发人员来说，这个开源系统比较容易学习。
 
 ## 3. 技术点
 
@@ -196,3 +208,4 @@
 14. [即构自研Webrtc网关服务器架构实践](https://www.zego.im/article/2018/07/23/%E5%8D%B3%E6%9E%84%E8%87%AA%E7%A0%94webrtc%E7%BD%91%E5%85%B3%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9E%B6%E6%9E%84%E5%AE%9E%E8%B7%B5/)
 15. [WebRTC网关服务器搭建：开源技术 vs 自行研发](https://mp.weixin.qq.com/s/GltqsUTXLdXHEKnwsk17rw)
 16. [WebRTC是怎么应对网络变化的](https://blog.csdn.net/yuanrxdu/article/details/80449740)
+17. [WebRTC媒体服务器](https://zhuanlan.zhihu.com/p/33616446)
