@@ -144,7 +144,9 @@ Janus出发点是网关，它的开发商是Meetecho公司，Slack推出的视�
 	
 Janus核心是WebRTC的“gateway”，它是用C语言实现并且是在libsrtp和libnice之上开发的（实现SRTP和ICE协议也被Google和mozilla使用）。 通过添加各种插件，可以实现不同的功能或用例，例如SFU。 正如我在前一篇文章中所写的，它已经在Slack中使用了。 许可证最初是AGPL，但是在Alex和Oleg（CoTurn的创建者）讨论后，更改为GPLv3。
 
-[Jitsi VideoBridge](https://jitsi.org/jitsi-videobridge/)只是实现了SFU模型，不包含MCU，由于功能单一，只是一个转化路由，所以这个系统是列表中是较为稳定的一个开源系统。如果只是需要实现简单的转发功能，这个开源系统是不错的选择。
+[Jitsi VideoBridge](https://jitsi.org/jitsi-videobridge/)
+
+Jitsi只是实现了SFU模型，不包含MCU，由于功能单一，只是一个转化路由，所以这个系统是列表中是较为稳定的一个开源系统。如果只是需要实现简单的转发功能，这个开源系统是不错的选择。
 
 [Licode](http://lynckia.com/licode/index.html)
 
