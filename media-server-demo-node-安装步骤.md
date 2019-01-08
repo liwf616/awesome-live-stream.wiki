@@ -1,5 +1,3 @@
-# media-server-demo-node 安装步骤
-
 ## 1. 更新npm源
 
 ```
