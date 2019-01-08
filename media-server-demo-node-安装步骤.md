@@ -1,15 +1,13 @@
-## 1. 更新npm源
+## 1. 安装前环境准备
 
 ```
+# 更新npm源
 npm config set registry https://registry.npm.taobao.org
-```
 
-## 2. 安装node
-
-```
+# 安装nodejs
+sudo apt-get install nodejs
 
 # 查看node的版本
-
 ➜  ~  node -v
 v8.10.0
 
