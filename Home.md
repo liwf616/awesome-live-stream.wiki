@@ -184,7 +184,7 @@ ngx_rtmp_mp4_write_mvhd(ngx_buf_t *b)
 
 ```
 
-####3.2.2 Movie Extends Box (mvex)(fMP4专有)
+#### 3.2.2 Movie Extends Box (mvex)(fMP4专有)
 
 **mvex 是 fMP4 的标准盒子。它的作用是告诉解码器这是一个fMP4的文件，具体的 samples 信息内容不再放到 trak 里面，而是在每一个 moof 中**。基本格式为：
 
@@ -199,7 +199,7 @@ aligned(8) class MovieExtendsHeaderBox extends FullBox(‘mehd’, version, 0) {
 
 ```
 
-#####3.2.2.1 Track Extends Box (trex)(fMP4专有)
+##### 3.2.2.1 Track Extends Box (trex)(fMP4专有)
 
 **trex 是 mvex 的子一级 box 用来给 fMP4 的 sample 设置默认值**。基本内容为
 
