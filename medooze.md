@@ -10,4 +10,4 @@
 
 ## 3. media-server 代码阅读
 
-- [setsockopt设置ip的优先级(IP_tos)](https://github.com/liwf616/awesome-live-stream/wiki/IP_to)
+- [setsockopt设置ip的优先级(IP_tos)](IP_to)
