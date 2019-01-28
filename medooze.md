@@ -11,4 +11,3 @@
 ## 3. media-server 代码阅读
 
 - [setsockopt设置ip的优先级(IP_tos)](medooze/IP_tos)
-- [**media-server(中文注释版本)**](https://github.com/liwf616/media-server)
