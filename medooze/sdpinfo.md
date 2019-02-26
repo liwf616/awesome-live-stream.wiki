@@ -12,9 +12,12 @@
 	"t=1 1\r\n" +
 	// 表示需要共用一个传输通道传输的媒体，通过ssrc进行区分不同的流。如果没有这一行，音视频数据就会分别用单独udp端口来发送.
 	"a=group:BUNDLE audio video\r\n" +
+	
 	// WMS是WebRTC Media Stream简称;
 	// 这一行定义了本客户端支持同时传输多个流，一个流可以包括多个track.
 	// 一般定义了这个，后面a=ssrc这一行就会有msid,mslabel等属性.
+	// This lines gives an unique identifier for the WebRTC Media Stream (WMS) during the PeerConnection’s life. This identifier that will be used in the a=msid attributes for each m-line belonging to a specific Media Stream (in our case both audio and video m-lines). This means that the RTP media stream (identified by the SSRC field present in every RTP packet) belongs to that media stream and that it is a track of that media stream.  It is an explicit association of an individual RTP media stream to the MediaStream WebRTC object. For more info about this refer to draft-ietf-mmusic-msid
+	
 	"a=msid-semantic: WMS xIKmAwWv4ft4ULxNJGhkHzvPaCkc8EKo4SGj\r\n" +
 	
 	// -------------------------------- 【Stream Description部分】 -------------------------------- 
@@ -183,6 +186,14 @@ a=fingerprint:sha-256 D2:FA:0E:C3:22:59:5E:14:95:69:92:3D:13:B4:84:24:2C:C2:A2:C
 ```
 a=candidate:1 1 UDP 33554431 35.188.215.104 59110 typ host
 ```
+
+- **stream**
+
+> 容纳多个track的数据结构
+
+- **track**
+
+> 一个 track 是一个音频或视频数据流（发送或接收）。它有输入和输出，对于要发送的 track 来说，输入是本地的采集，输出是远端，对于要接收的 track 来说，输入是远端，输出是本地的渲染。
 
 ## 2.参考文献：
 - [WebRTC -- SDP格式解析](https://blog.csdn.net/china_jeffery/article/details/79991986)
