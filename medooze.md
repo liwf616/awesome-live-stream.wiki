@@ -12,4 +12,4 @@
 
 - [setsockopt设置ip的优先级(IP_tos)](medooze/IP_tos)
 - [sdp info](medooze/sdpinfo)
-- [sfu](medooze/medooze_function)
+- [sfu](medooze_function)
