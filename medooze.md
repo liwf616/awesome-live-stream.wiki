@@ -10,7 +10,7 @@
 
 ## 3. media-server 代码阅读
 
-- [setsockopt设置ip的优先级(IP_tos)](medooze/IP_tos)
-- [sdp info](medooze/sdpinfo)
+- [setsockopt设置ip的优先级(IP_tos)](IP_tos)
+- [sdp info](sdpinfo)
 - [medooze 函数调用](medooze_function)
 
