@@ -45,6 +45,7 @@
 	
 	// dtls协商过程中需要的认证信息
 	"a=candidate:1 1 UDP 33554431 35.188.215.104 59110 typ host\r\n" +
+	"a=candidate:1 1 UDP 1685987071 203.0.113.141 54609 typ srflx raddr" +
 	"a=fingerprint:sha-256 D2:FA:0E:C3:22:59:5E:14:95:69:92:3D:13:B4:84:24:2C:C2:A2:C0:3E:FD:34:8E:5E:EA:6F:AF:52:CE:E6:0F\r\n" +
 	
 	// 代表本客户端在dtls协商过程中，可以做客户端也可以做服务端, 参考rfc4145 rfc4572
