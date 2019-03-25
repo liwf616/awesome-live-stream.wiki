@@ -1,6 +1,6 @@
-# sdp
+# SDP
 
-## 1. 样例解析
+## 1. 普通SDP样例解析
 
 ```sdp
 	const sdpstr = "v=1\r\n" +
@@ -168,7 +168,6 @@
 	"a=ssrc:1080772241 label:cf093ab0-0b28-4930-8fe1-7ca8d529be25\r\n"
 ```
 
-
 - **ICE Parameters**
 
 ```
@@ -195,6 +194,168 @@ a=candidate:1 1 UDP 33554431 35.188.215.104 59110 typ host
 - **track**
 
 > 一个 track 是一个音频或视频数据流（发送或接收）。它有输入和输出，对于要发送的 track 来说，输入是本地的采集，输出是远端，对于要接收的 track 来说，输入是远端，输出是本地的渲染。
+
+- **MediaStream**
+
+> MediaStream  Defined in [W3C.CR-mediacapture-streams-20160519]as an
+      assembly of MediaStreamTracks.  One MediaStream can contain
+      multiple MediaStreamTracks, of the same or different types. 
+      
+- **MediaStreamTrack**
+
+> Defined in [W3C.CR-mediacapture-streams-20160519]as
+      an unidirectional flow of media data (either audio or video, but
+      not both).  Corresponds to the [RFC7656] term "Source Stream".
+      One MediaStreamTrack can be present in zero, one or multiple
+      MediaStreams. 
+
+## 2. **simulcast SDP解析**
+
+```
+v=0
+o=- 1553494807887 0 IN IP4 127.0.0.1
+s=semantic-sdp
+c=IN IP4 0.0.0.0
+t=0 0
+
+// WMS是WebRTC Media Stream简称;
+// 这一行定义了本客户端支持同时传输多个流，一个流可以包括多个track.
+// 一般定义了这个，后面a=ssrc这一行就会有msid,mslabel等属性.
+// This lines gives an unique identifier for the WebRTC Media Stream (WMS) during the PeerConnection’s life. This identifier that will be used in the a=msid attributes for each m-line belonging to a specific Media Stream (in our case both audio and video m-lines). This means that the RTP media stream (identified by the SSRC field present in every RTP packet) belongs to that media stream and that it is a track of that media stream.  It is an explicit association of an individual RTP media stream to the MediaStream WebRTC object. For more info about this refer to draft-ietf-mmusic-msid
+	
+a=msid-semantic: WMS *
+a=group:BUNDLE 0
+m=video 9 UDP/TLS/RTP/SAVPF 96 97 98 99 100 101 102 122 127 121 125 107 108 109 124 120 123 119
+a=rtpmap:96 VP8/90000
+a=rtpmap:97 rtx/90000
+a=rtpmap:98 VP9/90000
+a=rtpmap:99 rtx/90000
+a=rtpmap:100 VP9/90000
+a=rtpmap:101 rtx/90000
+a=rtpmap:102 H264/90000
+a=rtpmap:122 rtx/90000
+a=rtpmap:127 H264/90000
+a=rtpmap:121 rtx/90000
+a=rtpmap:125 H264/90000
+a=rtpmap:107 rtx/90000
+a=rtpmap:108 H264/90000
+a=rtpmap:109 rtx/90000
+a=rtpmap:124 H264/90000
+a=rtpmap:120 rtx/90000
+a=rtpmap:123 H264/90000
+a=rtpmap:119 rtx/90000
+a=fmtp:97 apt=96
+a=fmtp:99 apt=98
+a=fmtp:98 profile-id=0
+a=fmtp:101 apt=100
+a=fmtp:100 profile-id=2
+a=fmtp:122 apt=102
+a=fmtp:102 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=fmtp:121 apt=127
+a=fmtp:127 level-asymmetry-allowed=1;packetization-mode=0;profile-level-id=42001f
+a=fmtp:107 apt=125
+a=fmtp:125 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=fmtp:109 apt=108
+a=fmtp:108 level-asymmetry-allowed=1;packetization-mode=0;profile-level-id=42e01f
+a=fmtp:120 apt=124
+a=fmtp:124 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=4d0032
+a=fmtp:119 apt=123
+a=fmtp:123 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=640032
+a=rtcp-fb:96 goog-remb
+a=rtcp-fb:96 transport-cc
+a=rtcp-fb:96 ccm fir
+a=rtcp-fb:96 nack
+a=rtcp-fb:96 nack pli
+a=rtcp-fb:98 goog-remb
+a=rtcp-fb:98 transport-cc
+a=rtcp-fb:98 ccm fir
+a=rtcp-fb:98 nack
+a=rtcp-fb:98 nack pli
+a=rtcp-fb:100 goog-remb
+a=rtcp-fb:100 transport-cc
+a=rtcp-fb:100 ccm fir
+a=rtcp-fb:100 nack
+a=rtcp-fb:100 nack pli
+a=rtcp-fb:102 goog-remb
+a=rtcp-fb:102 transport-cc
+a=rtcp-fb:102 ccm fir
+a=rtcp-fb:102 nack
+a=rtcp-fb:102 nack pli
+a=rtcp-fb:127 goog-remb
+a=rtcp-fb:127 transport-cc
+a=rtcp-fb:127 ccm fir
+a=rtcp-fb:127 nack
+a=rtcp-fb:127 nack pli
+a=rtcp-fb:125 goog-remb
+a=rtcp-fb:125 transport-cc
+a=rtcp-fb:125 ccm fir
+a=rtcp-fb:125 nack
+a=rtcp-fb:125 nack pli
+a=rtcp-fb:108 goog-remb
+a=rtcp-fb:108 transport-cc
+a=rtcp-fb:108 ccm fir
+a=rtcp-fb:108 nack
+a=rtcp-fb:108 nack pli
+a=rtcp-fb:124 goog-remb
+a=rtcp-fb:124 transport-cc
+a=rtcp-fb:124 ccm fir
+a=rtcp-fb:124 nack
+a=rtcp-fb:124 nack pli
+a=rtcp-fb:123 goog-remb
+a=rtcp-fb:123 transport-cc
+a=rtcp-fb:123 ccm fir
+a=rtcp-fb:123 nack
+a=rtcp-fb:123 nack pli
+a=extmap:2 urn:ietf:params:rtp-hdrext:toffset
+a=extmap:3 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time
+a=extmap:4 urn:3gpp:video-orientation
+a=extmap:5 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/playout-delay
+a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type
+a=extmap:8 http://www.webrtc.org/experiments/rtp-hdrext/video-timing
+a=extmap:10 http://tools.ietf.org/html/draft-ietf-avtext-framemarking-07
+a=extmap:12 http://www.webrtc.org/experiments/rtp-hdrext/color-space
+a=extmap:9 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:13 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:14 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=setup:actpass
+
+a=mid:0
+a=msid:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l 35880132-1474-44ad-8f3c-9e2d139294c3
+a=sendrecv
+
+a=ice-ufrag:KEy+
+a=ice-pwd:2/1aw4pVAku4zwQpRidV6fa5
+a=fingerprint:sha-256 DD:E4:58:8D:B5:D2:A7:E4:BE:50:A8:22:60:52:03:F7:99:14:06:8C:54:D5:B7:73:35:25:5A:09:54:CC:D5:9B
+
+a=ssrc:853090759 cname:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l
+a=ssrc:853090759 msid:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l 35880132-1474-44ad-8f3c-9e2d139294c3
+
+a=ssrc:3260719190 cname:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l
+a=ssrc:3260719190 msid:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l 35880132-1474-44ad-8f3c-9e2d139294c3
+
+a=ssrc:100 cname:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l
+a=ssrc:100 msid:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l 35880132-1474-44ad-8f3c-9e2d139294c3
+
+a=ssrc:101 cname:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l
+a=ssrc:101 msid:pb8As7lhtbkmPLkghmBvvz0hLiusvZeGeY1l 35880132-1474-44ad-8f3c-9e2d139294c3
+
+a=ssrc-group:FID 853090759 3260719190
+a=ssrc-group:FID 100 101
+a=ssrc-group:SIM 853090759 100
+
+a=rtcp-mux
+a=rtcp-rsize
+
+// sim
+// https://tools.ietf.org/id/draft-ietf-mmusic-sdp-simulcast-11.html#rfc.section.6
+a=rid:a send ssrc=100
+a=rid:b send ssrc=853090759
+
+// The first simulcast RTP stream is identified and restricted according to rid-id 1. 
+// The second simulcast RTP stream can be sent as two alternatives, identified and restricted according to rid-ids 2 and 3.
+a=simulcast:send a;b
+```
 
 ## 2.参考文献：
 - [WebRTC -- SDP格式解析](https://blog.csdn.net/china_jeffery/article/details/79991986)
